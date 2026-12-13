@@ -49,17 +49,149 @@ This is a technical implementation of a dynamic machine learning system designed
 
 ---
 
-## Quick Start
+## Installation & Quick Start
+
+### Prerequisites
+- **Python 3.10 – 3.12** (recommended: 3.11 or 3.12)
+- **Node.js 20+** and **npm**
+- **GNU Make** (optional, required for `make` targets)
+
+<details>
+<summary>Install prerequisites by OS (Windows, macOS, Linux)</summary>
+
+#### Windows (PowerShell)
+```powershell
+# Using winget
+winget install Python.Python.3.12
+winget install OpenJS.NodeJS.LTS
+winget install GnuWin32.Make
+
+# Or using Scoop
+scoop install python nodejs make
+```
+> Restart your terminal after installing so `python`, `node`, `npm`, and `make` are on `PATH`.
+
+#### macOS (Homebrew)
 ```bash
-# 1. Setup Environment
+xcode-select --install          # provides make & build tools
+brew install python@3.12 node
+```
+
+#### Linux (Ubuntu / Debian)
+```bash
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip nodejs npm make
+```
+
+#### Linux (Fedora / RHEL)
+```bash
+sudo dnf install -y python3 python3-pip nodejs npm make
+```
+
+</details>
+
+---
+
+### Option 1: One-Command Local Demo (Recommended — Windows, macOS, Linux)
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/toxicbishop/IPL-Winner-Prediction.git
+cd IPL-Winner-Prediction
+
+# 2. Install backend (.venv) and frontend (node_modules) dependencies
+make install
+
+# 3. Start all local services (FastAPI + React/Vite + MLflow UI)
+make demo
+```
+
+Once running, open:
+- **Dashboard (Frontend)**: http://localhost:3000
+- **API Docs (FastAPI Swagger)**: http://localhost:8000/docs
+- **MLflow Tracking UI**: http://localhost:5001
+
+Press `Ctrl+C` to cleanly stop all services. You can customize ports with `BACKEND_PORT=8000 FRONTEND_PORT=3000 MLFLOW_PORT=5001 make demo`.
+
+<details>
+<summary>Other Make commands</summary>
+
+| Command | Description |
+| :--- | :--- |
+| `make install` / `make setup` | Create `.venv` and install Python + Node dependencies |
+| `make demo` | Run FastAPI backend (`:8000`), Vite frontend (`:3000`), and MLflow UI (`:5001`) together |
+| `make backend` | Run only the FastAPI backend server |
+| `make frontend` | Run only the React + Vite dev server |
+| `make mlflow` | Run only the MLflow Tracking UI |
+| `make pipeline` | Run the full ML pipeline (`setup` → `train` → `predict` → `visualize`) |
+| `make test` | Run backend `pytest` suite |
+| `make lint` | Run `ruff` linter on backend code |
+| `make build` | Build production frontend bundle (`dist/`) |
+| `make docker-up` / `make docker-down` | Start / stop Docker Compose stack |
+
+</details>
+
+---
+
+### Option 2: Manual Setup (Without `make`)
+
+#### Windows (PowerShell)
+```powershell
+# Backend setup
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r server/requirements.txt
+pip install -e ./server --no-deps
+
+# Frontend setup (from repo root)
+npm install
+
+# Run all services locally (or run backend & frontend in separate terminals)
+python server/scripts/run_demo.py
+```
+
+#### macOS / Linux (Bash / Zsh)
+```bash
+# Backend setup
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r server/requirements.txt
+pip install -e ./server --no-deps
+
+# Frontend setup (from repo root)
+npm install
+
+# Run all services locally (or run backend & frontend in separate terminals)
+python server/scripts/run_demo.py
+```
+
+<details>
+<summary>Running services in separate terminals or executing the ML pipeline manually</summary>
+
+```bash
+# Terminal 1 — FastAPI Backend (port 8000)
 cd server
-pip install -r requirements.txt
+uvicorn server:app --host 0.0.0.0 --port 8000 --reload
 
-# 2. Re-ingest and Engineer Features
+# Terminal 2 — React + Vite Dashboard (port 3000)
+npm run dev
+
+# Optional: Re-run the ML data/training/prediction pipeline
+cd server
 python main.py --mode setup
-
-# 3. Generate 2026 Predictions
+python main.py --mode train
 python main.py --mode predict
+```
+
+</details>
+
+---
+
+### Option 3: Docker Compose
+```bash
+docker compose up --build
 ```
 
 ---
