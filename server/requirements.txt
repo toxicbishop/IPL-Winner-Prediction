@@ -12,7 +12,7 @@ fastapi==0.168.3
 uvicorn==0.58.0
 tqdm==4.70.2
 pydantic==2.14.4
-pyarrow==26.0.1
+pyarrow==27.0.0
 psycopg2-binary==2.9.13
 mlflow~=3.18.2
 python-dotenv==1.2.4
