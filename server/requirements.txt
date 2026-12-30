@@ -14,7 +14,7 @@ tqdm==4.70.2
 pydantic==2.14.4
 pyarrow==26.0.1
 psycopg2-binary==2.9.13
-mlflow~=3.18.2
+mlflow~=3.19.0
 python-dotenv==1.2.4
 slowapi==0.1.10
 sqlalchemy==2.1.10
